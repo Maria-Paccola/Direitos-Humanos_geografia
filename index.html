@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Direitos Humanos</title>
+
+<style>
+body {
+font-family: Arial;
+background: #0f172a;
+color: white;
+text-align: center;
+margin:0;
+}
+
+#game {
+max-width: 700px;
+margin: auto;
+padding: 20px;
+}
+
+img {
+max-width: 100%;
+border-radius: 10px;
+margin: 10px 0;
+}
+
+button {
+display:block;
+width:100%;
+margin:8px 0;
+padding:10px;
+border:none;
+background:#22c55e;
+cursor:pointer;
+}
+
+#overlay {
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+<h1>🌍 Quiz Direitos Humanos</h1>
+
+<img id="imagem">
+<h3 id="pergunta"></h3>
+
+<div id="opcoes"></div>
+
+<p>Pontuação: <span id="score">0</span></p>
+</div>
+
+<div id="overlay">
+<h2 id="feedback"></h2>
+<button onclick="proxima()">Continuar</button>
+</div>
+
+<script>
+
+let score = 0;
+let atual = 0;
+
+const questoes = [
+
+{
+img:"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=60",
+pergunta:"O acesso à água potável é:",
+op:["Um privilégio","Um direito humano","Opcional"],
+c:1
+},
+
+{
+img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=60",
+pergunta:"A educação deve ser:",
+op:["Restrita","Universal","Opcional"],
+c:1
+},
+
+{
+img:"https://images.unsplash.com/photo-1524492449090-1c6e92d3d0e9?auto=format&fit=crop&w=800&q=60",
+pergunta:"Refugiados são pessoas que:",
+op:["Viajam por lazer","Fogem de conflitos","Turistas"],
+c:1
+},
+
+{
+img:"https://images.unsplash.com/photo-1581092335397-9fa3411087d7?auto=format&fit=crop&w=800&q=60",
+pergunta:"Guerra afeta principalmente:",
+op:["Direitos humanos","Turismo","Lazer"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1518544889283-5b21d6c96f41?auto=format&fit=crop&w=800&q=60",
+pergunta:"Trabalho infantil é:",
+op:["Normal","Violação","Aceitável"],
+c:1
+},
+
+{
+img:"https://images.unsplash.com/photo-1605146768851-eda79da39897?auto=format&fit=crop&w=800&q=60",
+pergunta:"Fome está ligada a:",
+op:["Direitos humanos","Tecnologia","Lazer"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=60",
+pergunta:"Saúde é:",
+op:["Direito","Luxo","Opcional"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=60",
+pergunta:"Moradia digna é:",
+op:["Direito","Luxo","Opcional"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=60",
+pergunta:"Liberdade é:",
+op:["Direito humano","Privilégio","Opcional"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1524492449090-1c6e92d3d0e9?auto=format&fit=crop&w=800&q=60",
+pergunta:"Migração ocorre por:",
+op:["Necessidade","Lazer","Aleatório"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1581092335397-9fa3411087d7?auto=format&fit=crop&w=800&q=60",
+pergunta:"Discriminação é:",
+op:["Aceitável","Violação","Normal"],
+c:1
+},
+
+{
+img:"https://images.unsplash.com/photo-1518544889283-5b21d6c96f41?auto=format&fit=crop&w=800&q=60",
+pergunta:"Igualdade significa:",
+op:["Mesmo direitos","Diferença","Exclusão"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1605146768851-eda79da39897?auto=format&fit=crop&w=800&q=60",
+pergunta:"Direitos humanos são:",
+op:["Universais","Locais","Individuais"],
+c:0
+},
+
+{
+img:"https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=60",
+pergunta:"Violência causa:",
+op:["Proteção","Violação","Educação"],
+c:1
+},
+
+{
+img:"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=60",
+pergunta:"Cidadania envolve:",
+op:["Direitos e deveres","Apenas deveres","Nada"],
+c:0
+}
+
+];
+
+function carregar(){
+
+let q = questoes[atual];
+
+document.getElementById("imagem").src = q.img;
+document.getElementById("pergunta").innerText = q.pergunta;
+
+let opDiv = document.getElementById("opcoes");
+opDiv.innerHTML = "";
+
+q.op.forEach((op,i)=>{
+
+let btn = document.createElement("button");
+btn.innerText = op;
+
+btn.onclick = ()=>{
+
+if(i===q.c){
+score+=10;
+document.getElementById("feedback").innerText="✔ Correto!";
+}else{
+score-=5;
+document.getElementById("feedback").innerText="❌ Incorreto!";
+}
+
+document.getElementById("score").innerText=score;
+
+document.getElementById("overlay").style.display="flex";
+
+};
+
+opDiv.appendChild(btn);
+
+});
+
+}
+
+function proxima(){
+
+document.getElementById("overlay").style.display="none";
+
+atual++;
+
+if(atual < questoes.length){
+carregar();
+}else{
+document.getElementById("game").innerHTML =
+"<h1>🎉 Fim do jogo!</h1><p>Sua pontuação: "+score+"</p>";
+}
+
+}
+
+carregar();
+
+</script>
+
+</body>
+</html>
